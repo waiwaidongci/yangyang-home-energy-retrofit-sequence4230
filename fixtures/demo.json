@@ -1,0 +1,249 @@
+[
+  {
+    "action": "stage-retrofit-crews",
+    "data": {
+      "revision": "feed-a",
+      "records": [
+        {
+          "id": "survey-10",
+          "phase": "survey",
+          "property_classes": [
+            "terrace",
+            "bungalow"
+          ],
+          "area": "west-bank",
+          "start_at": 1796601200,
+          "end_at": 1796602400,
+          "cost": 90,
+          "crew": "willow",
+          "slots_remaining": 1,
+          "metered_area": 63,
+          "qualification": 4
+        },
+        {
+          "id": "fabric-16",
+          "phase": "fabric",
+          "property_classes": [
+            "terrace",
+            "bungalow"
+          ],
+          "area": "west-bank",
+          "start_at": 1796603200,
+          "end_at": 1796605200,
+          "cost": 1050,
+          "crew": "willow",
+          "slots_remaining": 1,
+          "metered_area": 63,
+          "qualification": 4
+        },
+        {
+          "id": "verify-19",
+          "phase": "verify",
+          "property_classes": [
+            "terrace",
+            "bungalow"
+          ],
+          "area": "west-bank",
+          "start_at": 1796605600,
+          "end_at": 1796606500,
+          "cost": 160,
+          "crew": "willow",
+          "slots_remaining": 1,
+          "metered_area": 63,
+          "qualification": 4
+        },
+        {
+          "id": "verify-early",
+          "phase": "verify",
+          "property_classes": [
+            "terrace",
+            "bungalow"
+          ],
+          "area": "west-bank",
+          "start_at": 1796601700,
+          "end_at": 1796602300,
+          "cost": 100,
+          "crew": "willow",
+          "slots_remaining": 1,
+          "metered_area": 63,
+          "qualification": 4
+        },
+        {
+          "id": "zero-width",
+          "phase": "fabric",
+          "property_classes": [
+            "terrace",
+            "bungalow"
+          ],
+          "area": "west-bank",
+          "start_at": 1796605200,
+          "end_at": 1796605170,
+          "cost": 850,
+          "crew": "willow",
+          "slots_remaining": 1,
+          "metered_area": 63,
+          "qualification": 4
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 4,
+      "quarantined": 1
+    }
+  },
+  {
+    "action": "publish-retrofit-capacity",
+    "data": {
+      "revision": "feed-a",
+      "expected_epoch": 0
+    },
+    "expect": {
+      "epoch": 1,
+      "revision": "feed-a"
+    }
+  },
+  {
+    "action": "inspect-grant-phase-coverage",
+    "data": {
+      "property_class": "terrace",
+      "grant_deadline": 1796618000,
+      "area": "west-bank"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "recommend-retrofit-phases",
+    "data": {
+      "offer_id": "offerA",
+      "as_of": 1796600000,
+      "start_at": 1796600600,
+      "end_at": 1796620000,
+      "property_class": "terrace",
+      "goal": "verify",
+      "grant_deadline": 1796618000,
+      "budget": 1500,
+      "area": "west-bank"
+    },
+    "expect": {
+      "status": "offered",
+      "epoch": 1,
+      "watermark": 0
+    }
+  },
+  {
+    "action": "reserve-retrofit-sequence",
+    "data": {
+      "commitment_id": "decisionA",
+      "offer_id": "offerA",
+      "option_id": "survey-10+fabric-16+verify-19",
+      "as_of": 1796600010
+    },
+    "expect": {
+      "active": true,
+      "commitment_id": "decisionA",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "post-crew-slot-hold",
+    "data": {
+      "target": "fabric-16",
+      "sequence": 1,
+      "disposition": "blocked",
+      "reason": "改造队报修车辆，封存此时段",
+      "noticed_at": 1796600015,
+      "start_at": 1796600600,
+      "end_at": 1796620000
+    },
+    "expect": {
+      "watermark": 1
+    }
+  },
+  {
+    "action": "inspect-retrofit-reservation",
+    "data": {
+      "commitment_id": "decisionA",
+      "as_of": 1796600020
+    },
+    "expect": {
+      "review_required": true,
+      "impediments": [
+        "fabric-16"
+      ]
+    }
+  },
+  {
+    "action": "reserve-retrofit-sequence",
+    "data": {
+      "commitment_id": "late-issue",
+      "offer_id": "offerA",
+      "option_id": "survey-10+fabric-16+verify-19",
+      "as_of": 1796600021
+    },
+    "error": 409
+  },
+  {
+    "action": "recommend-retrofit-phases",
+    "data": {
+      "offer_id": "no-match",
+      "as_of": 1796600022,
+      "start_at": 1796600600,
+      "end_at": 1796620000,
+      "property_class": "terrace",
+      "goal": "verify",
+      "grant_deadline": 1796618000,
+      "budget": 1500,
+      "area": "west-bank"
+    },
+    "expect": {
+      "status": "no_match",
+      "watermark": 1
+    }
+  },
+  {
+    "action": "withdraw-retrofit-reservation",
+    "data": {
+      "commitment_id": "decisionA",
+      "as_of": 1796600023,
+      "reason": "改走人工核实流程"
+    },
+    "expect": {
+      "active": false
+    }
+  },
+  {
+    "action": "post-crew-slot-hold",
+    "data": {
+      "target": "fabric-16",
+      "sequence": 2,
+      "disposition": "clear",
+      "reason": "改造队确认可按原时刻进场",
+      "noticed_at": 1796600024,
+      "start_at": 1796600600,
+      "end_at": 1796620000
+    },
+    "expect": {
+      "watermark": 2
+    }
+  },
+  {
+    "action": "recommend-retrofit-phases",
+    "data": {
+      "offer_id": "offerB",
+      "as_of": 1796600025,
+      "start_at": 1796600600,
+      "end_at": 1796620000,
+      "property_class": "terrace",
+      "goal": "verify",
+      "grant_deadline": 1796618000,
+      "budget": 1500,
+      "area": "west-bank"
+    },
+    "expect": {
+      "status": "offered",
+      "watermark": 2
+    }
+  }
+]

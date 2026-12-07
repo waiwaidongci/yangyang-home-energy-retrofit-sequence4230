@@ -1,0 +1,140 @@
+@base = http://127.0.0.1:19710
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-retrofit-crews
+Content-Type: application/json
+
+{
+  "revision": "feed-a",
+  "records": [
+    {
+      "id": "survey-10",
+      "phase": "survey",
+      "property_classes": [
+        "terrace",
+        "bungalow"
+      ],
+      "area": "west-bank",
+      "start_at": 1796601200,
+      "end_at": 1796602400,
+      "cost": 90,
+      "crew": "willow",
+      "slots_remaining": 1,
+      "metered_area": 63,
+      "qualification": 4
+    },
+    {
+      "id": "fabric-16",
+      "phase": "fabric",
+      "property_classes": [
+        "terrace",
+        "bungalow"
+      ],
+      "area": "west-bank",
+      "start_at": 1796603200,
+      "end_at": 1796605200,
+      "cost": 1050,
+      "crew": "willow",
+      "slots_remaining": 1,
+      "metered_area": 63,
+      "qualification": 4
+    },
+    {
+      "id": "verify-19",
+      "phase": "verify",
+      "property_classes": [
+        "terrace",
+        "bungalow"
+      ],
+      "area": "west-bank",
+      "start_at": 1796605600,
+      "end_at": 1796606500,
+      "cost": 160,
+      "crew": "willow",
+      "slots_remaining": 1,
+      "metered_area": 63,
+      "qualification": 4
+    },
+    {
+      "id": "verify-early",
+      "phase": "verify",
+      "property_classes": [
+        "terrace",
+        "bungalow"
+      ],
+      "area": "west-bank",
+      "start_at": 1796601700,
+      "end_at": 1796602300,
+      "cost": 100,
+      "crew": "willow",
+      "slots_remaining": 1,
+      "metered_area": 63,
+      "qualification": 4
+    },
+    {
+      "id": "zero-width",
+      "phase": "fabric",
+      "property_classes": [
+        "terrace",
+        "bungalow"
+      ],
+      "area": "west-bank",
+      "start_at": 1796605200,
+      "end_at": 1796605170,
+      "cost": 850,
+      "crew": "willow",
+      "slots_remaining": 1,
+      "metered_area": 63,
+      "qualification": 4
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-retrofit-capacity
+Content-Type: application/json
+
+{
+  "revision": "feed-a",
+  "expected_epoch": 0
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/inspect-grant-phase-coverage
+Content-Type: application/json
+
+{
+  "property_class": "terrace",
+  "grant_deadline": 1796618000,
+  "area": "west-bank"
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/recommend-retrofit-phases
+Content-Type: application/json
+
+{
+  "offer_id": "offerA",
+  "as_of": 1796600000,
+  "start_at": 1796600600,
+  "end_at": 1796620000,
+  "property_class": "terrace",
+  "goal": "verify",
+  "grant_deadline": 1796618000,
+  "budget": 1500,
+  "area": "west-bank"
+}
